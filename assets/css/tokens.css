@@ -1,0 +1,126 @@
+/* Hallmark · shape: Night Observatory (a sky of trainings read by travelling between them) · genre: atmospheric · theme: custom · job: join · idea: "Every training is a star in the academy's sky, and the visitor reads the page by travelling between them." · vibe: "night observatory, precise, luminous, calm, alive"
+ * paper: oklch(16.2% 0.031 268) · accent: oklch(56.1% 0.254 285) · display: Space Grotesk + Alexandria · body: IBM Plex Sans Arabic · hero: a slowly turning knowledge sphere ringed by real course names, the headline set huge beside it · nav: floating glass dock · footer: oversized outline wordmark over one row of links · imagery: photographs tinted by tokens, hover previews, never a wall · signature: the live 3D knowledge sphere in the hero
+ * axes: dark/grotesk-heavy/chromatic-violet · posture: atmospheric night, violet signal, cyan used only as a point of light · contrast: pass · fold: pass · copy: verbatim · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the brief asks for glow, glass and gradients all at once, so glow is limited to the hero and the cursor spotlight and glass to the dock and the cards */
+/* Hallmark · waive 29 · two fixed hero blooms plus a cursor spotlight on glass cards · the brief asks for illuminated edges, glow and a futuristic academy look */
+/* Hallmark · waive 11 · one tilt per card container and a preview image on list rows · the brief asks for 3D tilting cards and interactive image scaling */
+/* Hallmark · waive 37 · exactly three families, a Latin display, an Arabic display and one body · the brief names Space Grotesk, Alexandria and IBM Plex Sans Arabic */
+/* Hallmark · answered F7 · the dock and chips hold only controls and links, so the pill radius belongs to them */
+
+/* ==========================================================================
+   tokens.css — هنا تغيّر الألوان والخطوط فقط.
+   كل لون في الموقع يُقرأ من هذه المتغيرات (حتى كرة الهيرو ثلاثية الأبعاد).
+   الوضع الداكن هو الأساس، والفاتح في الكتلة الثانية.
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* الأسطح */
+  --color-paper:   oklch(16.2% 0.031 268);   /* الفضاء العميق  #080D1B */
+  --color-paper-2: oklch(23.1% 0.051 265);   /* كحلي داكن      #111C35 */
+  --color-paper-3: oklch(28.0% 0.065 266);   /* كحلي أفتح      #1A2749 */
+
+  /* النصوص */
+  --color-ink:   oklch(97.6% 0.011 270);     /* أبيض جليدي     #F4F7FF */
+  --color-ink-2: oklch(80.5% 0.041 268);     /* نص ثانوي */
+  --color-muted: oklch(68.9% 0.053 270);     /* نص خافت / حدود الحقول */
+  --color-rule:  color-mix(in oklab, var(--color-ink) 14%, transparent);
+
+  /* الألوان المميزة */
+  --color-accent:      oklch(56.1% 0.254 285);  /* بنفسجي كهربائي #7047FF — الأزرار والتعبئة */
+  --color-accent-ink:  oklch(97.6% 0.011 270);  /* النص فوق البنفسجي */
+  --color-accent-soft: oklch(76.4% 0.135 295);  /* لافندر نيون #B9A0FF — نصوص مميزة */
+  --color-accent-2:    oklch(81.6% 0.145 217);  /* سماوي سيبراني #00D9FF — نقطة ضوء فقط */
+  --color-focus:       oklch(81.6% 0.145 217);
+
+  /* الزجاج */
+  --glass-bg:   color-mix(in oklab, var(--color-paper-2) 62%, transparent);
+  --glass-line: color-mix(in oklab, var(--color-ink) 16%, transparent);
+  --glass-shine: color-mix(in oklab, var(--color-accent-soft) 20%, transparent);
+
+  /* كرة الهيرو (Canvas) */
+  --star-color: var(--color-ink);
+  --sphere-dot:  var(--color-accent-soft);
+  --sphere-line: var(--color-accent);
+  --sphere-hot:  var(--color-accent-2);
+
+  /* تلوين الصور */
+  --photo-tint-a: color-mix(in oklab, var(--color-accent) 58%, transparent);
+  --photo-tint-b: color-mix(in oklab, var(--color-paper) 70%, transparent);
+  --photo-filter: saturate(0.82) contrast(1.06) brightness(0.92);
+
+  --shadow-card: 0 24px 64px color-mix(in oklab, var(--color-paper) 70%, transparent);
+  --color-error: oklch(70% 0.17 27);
+  --color-success: oklch(75% 0.14 150);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-paper:   oklch(97.4% 0.010 273);   /* #F4F6FD */
+  --color-paper-2: oklch(94.4% 0.019 273);   /* #E8ECFA */
+  --color-paper-3: oklch(91.4% 0.028 273);   /* #DCE2F6 */
+
+  --color-ink:   oklch(19.0% 0.064 271);     /* #0A1030 */
+  --color-ink-2: oklch(39.2% 0.070 271);
+  --color-muted: oklch(50.4% 0.076 273);
+  --color-rule:  color-mix(in oklab, var(--color-ink) 16%, transparent);
+
+  --color-accent:      oklch(50.9% 0.260 282);   /* #5B33F2 */
+  --color-accent-ink:  oklch(97.6% 0.011 270);
+  --color-accent-soft: oklch(51.8% 0.209 289);   /* بنفسجي نصّي أغمق */
+  --color-accent-2:    oklch(50.8% 0.093 221);   /* سماوي أغمق للنص */
+  --color-focus:       oklch(50.9% 0.260 282);
+
+  --glass-bg:   color-mix(in oklab, var(--color-paper) 72%, transparent);
+  --glass-line: color-mix(in oklab, var(--color-ink) 14%, transparent);
+  --glass-shine: color-mix(in oklab, var(--color-accent) 16%, transparent);
+
+  --star-color: var(--color-accent);
+  --sphere-dot:  var(--color-accent);
+  --sphere-line: var(--color-accent-soft);
+  --sphere-hot:  var(--color-accent-2);
+
+  --photo-tint-a: color-mix(in oklab, var(--color-accent) 40%, transparent);
+  --photo-tint-b: color-mix(in oklab, var(--color-paper-3) 30%, transparent);
+  --photo-filter: saturate(0.9) contrast(1.04);
+
+  --shadow-card: 0 24px 56px color-mix(in oklab, var(--color-accent) 16%, transparent);
+  --color-error: oklch(52% 0.19 27);
+  --color-success: oklch(50% 0.12 150);
+}
+
+:root {
+  /* الخطوط: اللاتيني Space Grotesk، العربي Alexandria للعناوين و IBM Plex Sans Arabic للنص */
+  --font-display: "Space Grotesk", "Alexandria", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+
+  /* المقاييس */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
+  --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-display: clamp(3rem, 8.5vw, 8.5rem);
+  --text-section: clamp(2.5rem, 3.4vw + 1rem, 4.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.95rem, 1.75rem);
+  --text-lead: clamp(1.125rem, 0.5vw + 1rem, 1.5rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px;
+  --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  --radius-card: 28px; --radius-pill: 999px; --rule-hair: 1px;
+  --tracking-display: -0.02em;
+}
+
+:root[dir="rtl"] { --dir: -1; }
+:root[dir="ltr"] { --dir: 1; }
