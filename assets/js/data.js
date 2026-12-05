@@ -19,9 +19,55 @@
     /* ---------------- معلومات الإنجازات (كما في الموقع القديم) ---------------- */
     achievements: {
       date: "2025/12/15",
-      beneficiaries: 2000000, // أكثر من 2 مليون مستفيد
+      beneficiaries: 2000000, // يُعرض كاملاً: 2,000,000
       employed: 5500          // أكثر من 5500 شخص تم توظيفهم
     },
+
+    /* ---------------- مناطق التغطية ----------------
+       الخريطة توضيحية: المواقع من إحداثيات المدن الحقيقية، والحدود مبسّطة. */
+    coverage: {
+      countries: [
+        { id: "sy", name: { ar: "سوريا", en: "Syria" },  cities: ["damascus", "aleppo", "idlib"] },
+        { id: "tr", name: { ar: "تركيا", en: "Turkey" }, cities: ["istanbul"] }
+      ],
+      cities: {
+        damascus: { name: { ar: "دمشق",    en: "Damascus" }, lon: 36.29, lat: 33.51, label: "s" },
+        aleppo:   { name: { ar: "حلب",     en: "Aleppo" },   lon: 37.16, lat: 36.20, label: "e" },
+        idlib:    { name: { ar: "إدلب",    en: "Idlib" },    lon: 36.63, lat: 35.93, label: "w" },
+        istanbul: { name: { ar: "إسطنبول", en: "Istanbul" }, lon: 28.98, lat: 41.01, label: "s" }
+      },
+      routes: [["istanbul", "aleppo"], ["aleppo", "idlib"], ["idlib", "damascus"]],
+      shapes: {
+        sy: [[36.0,36.5],[35.9,35.9],[35.95,34.65],[36.4,34.6],[36.55,34.2],[36.35,33.5],[35.85,33.3],[35.8,32.75],[36.5,32.4],[37.2,32.5],[38.8,33.4],[40.0,33.9],[41.2,34.8],[41.4,35.7],[42.35,37.1],[41.0,37.1],[40.0,36.9],[38.2,36.9],[37.0,36.65],[36.7,36.8],[36.2,36.7]],
+        tr: [[26.3,39.3],[26.2,38.3],[27.2,37.0],[28.3,36.7],[29.5,36.2],[30.6,36.6],[32.0,36.1],[33.6,36.1],[34.7,36.8],[36.2,36.7],[36.7,36.8],[37.0,36.65],[38.2,36.9],[40.0,36.9],[41.0,37.1],[42.35,37.1],[44.0,37.2],[44.6,38.0],[44.4,39.4],[43.6,41.1],[41.5,41.5],[40.0,41.0],[38.3,40.9],[36.5,41.3],[35.1,42.0],[33.3,42.0],[31.5,41.1],[29.9,41.2],[29.1,41.2],[28.0,41.6],[27.0,42.0],[26.3,41.7],[26.1,40.9],[26.7,40.4]]
+      }
+    },
+
+    /* ---------------- آراء المتدربين ----------------
+       الآراء الحالية تجريبية للمعاينة فقط (أسماء وصياغات افتراضية، وليست شهادات حقيقية).
+       لاستبدالها بآراء حقيقية: عدّل القائمة وغيّر testimonialsDemo إلى false فتختفي ملاحظة «تجريبية».
+       شكل كل رأي: { name, field, rating (1-5), text, link (اختياري) } والحقول بلغتين {ar,en}. */
+    testimonialsDemo: true,
+    testimonials: [
+      { name: { ar: "ريم الأحمد", en: "Reem Al-Ahmad" }, field: { ar: "الإكسل من الصفر للاحتراف", en: "Excel from Scratch to Professional" }, rating: 5,
+        text: { ar: "بدأت الدورة وأنا لا أعرف من الإكسل سوى الجداول البسيطة. شرح المدرب متدرج وواضح، وكل درس ينتهي بتمرين أطبّقه فوراً، فصرت أنجز تقارير عملي بنفسي.",
+                en: "I started the course knowing only basic tables. The instructor builds things up step by step, and every lesson ends with an exercise I could apply right away. I now prepare my own work reports." } },
+      { name: { ar: "محمد خليل", en: "Mohammad Khalil" }, field: { ar: "POWER BI", en: "Power BI" }, rating: 5,
+        text: { ar: "المحتوى منظم من أول لوحة بيانات حتى نشرها. أفادني أننا عملنا على بيانات قريبة مما نراه في الشركات، وليس على أمثلة مبسطة فقط.",
+                en: "The content is well organised, from the first dashboard to publishing it. It helped that we worked on data close to what companies actually use, not only simplified examples." } },
+      { name: { ar: "ليلى الحوراني", en: "Layla Al-Hourani" }, field: { ar: "دبلوم التمريض والاسعافات الأولية", en: "Nursing & First Aid Diploma" }, rating: 4,
+        text: { ar: "الجانب العملي في الإسعافات الأولية كان مفيداً، وترتيب المحاضرات سهّل عليّ المتابعة مع دوامي. تمنيت لو كانت الجلسات التطبيقية أطول قليلاً.",
+                en: "The practical side of first aid was useful, and the lecture schedule made it easy to follow alongside my shifts. I would have liked the hands-on sessions to be a little longer." } },
+      { name: { ar: "أحمد النجار", en: "Ahmad Al-Najjar" }, field: { ar: "الذكاء الصناعي", en: "Artificial Intelligence" }, rating: 5,
+        text: { ar: "شرح مبسط لمفاهيم كنت أظنها معقدة. تعلمت كيف أستخدم الأدوات في عملي اليومي وأوفر وقتاً، والمدرب يجيب عن الأسئلة بصبر.",
+                en: "Concepts I thought were complicated were explained simply. I learned to use the tools in my daily work and save time, and the instructor answers questions patiently." } },
+      { name: { ar: "سلمى عيسى", en: "Salma Issa" }, field: { ar: "تشكيل الـ CV", en: "CV Writing" }, rating: 4,
+        text: { ar: "ساعدتني الدورة على ترتيب خبراتي بشكل واضح ومختصر، وحصلت على ملاحظات مباشرة على سيرتي الذاتية قبل إرسالها.",
+                en: "The course helped me present my experience clearly and concisely, and I received direct feedback on my CV before sending it out." } },
+      { name: { ar: "عمر البكور", en: "Omar Al-Bakkour" }, field: { ar: "تغذية الرضع وصغار الأطفال", en: "Infant & Young Child Nutrition" }, rating: 5,
+        text: { ar: "المعلومات مبنية على مصادر معتمدة ومشروحة بلغة بسيطة، وقد أفادتني في عملي مع الأمهات. التنظيم جيد والمواعيد ملتزم بها.",
+                en: "The information is based on recognised sources and explained in plain language, and it has helped me in my work with mothers. The organisation is good and schedules are respected." } }
+    ],
 
     /* ---------------- التواصل ---------------- */
     contact: {

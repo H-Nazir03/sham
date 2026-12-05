@@ -69,14 +69,14 @@
     if (el.dataset.animated === "1" || el.dataset.running === "1") return;
     var to = parseFloat(el.getAttribute("data-count-to"));
     if (isNaN(to)) return;
-    var done = function () { el.textContent = String(to); el.dataset.animated = "1"; el.dataset.running = ""; };
+    var done = function () { el.textContent = to.toLocaleString("en-US"); el.dataset.animated = "1"; el.dataset.running = ""; };
     if (off()) { done(); return; }
     el.dataset.running = "1";
     var t0 = 0, dur = 2200;
     function step(now) {
       if (!t0) t0 = now;
       var p = clamp((now - t0) / dur, 0, 1), e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-      el.textContent = String(Math.round(to * e));
+      el.textContent = Math.round(to * e).toLocaleString("en-US");
       if (p < 1) requestAnimationFrame(step); else done();
     }
     el.textContent = "0";

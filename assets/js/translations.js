@@ -21,6 +21,17 @@ window.I18N = {
     "nav.menu": "القائمة",
     "nav.close": "إغلاق القائمة",
     "nav.main": "التنقل الرئيسي",
+    "nav.coverage": "مناطقنا",
+    "coverage.title": "المناطق التي تغطيها الأكاديمية",
+    "coverage.lead": "تتوفر خدمات الأكاديمية في دمشق وحلب وإدلب في سوريا، وفي إسطنبول في تركيا.",
+    "coverage.map": "خريطة توضيحية للمدن التي تتوفر فيها خدمات الأكاديمية",
+    "voices.title": "آراء المتدربين",
+    "voices.empty": "ستُعرض هنا آراء المتدربين قريباً.",
+    "voices.source": "المصدر",
+    "voices.prev": "الرأي السابق",
+    "voices.next": "الرأي التالي",
+    "voices.rating": "التقييم {n} من 5",
+
     "theme.toLight": "التبديل إلى الوضع الفاتح",
     "theme.toDark": "التبديل إلى الوضع الداكن",
     "motion.off": "إيقاف الحركة",
@@ -82,7 +93,7 @@ window.I18N = {
 
     "ach.title": "إنجازات أكاديمية شام حتى تاريخ",
     "ach.b.pre": "أكثر من",
-    "ach.b.label": "مليون مستفيد",
+    "ach.b.label": "مستفيد",
     "ach.e.pre": "أكثر من",
     "ach.e.label": "شخص تم توظيفهم من قبل الأكاديمية",
 
@@ -116,6 +127,17 @@ window.I18N = {
     "nav.menu": "Menu",
     "nav.close": "Close menu",
     "nav.main": "Main navigation",
+    "nav.coverage": "Where we are",
+    "coverage.title": "Where the Academy operates",
+    "coverage.lead": "The Academy's services are available in Damascus, Aleppo and Idlib in Syria, and in Istanbul in Turkey.",
+    "coverage.map": "Illustrative map of the cities where the Academy's services are available",
+    "voices.title": "Trainee feedback",
+    "voices.empty": "Trainee feedback will appear here soon.",
+    "voices.source": "Source",
+    "voices.prev": "Previous review",
+    "voices.next": "Next review",
+    "voices.rating": "Rated {n} out of 5",
+
     "theme.toLight": "Switch to light mode",
     "theme.toDark": "Switch to dark mode",
     "motion.off": "Pause motion",
@@ -177,7 +199,7 @@ window.I18N = {
 
     "ach.title": "Sham Academy achievements up to",
     "ach.b.pre": "More than",
-    "ach.b.label": "million beneficiaries",
+    "ach.b.label": "beneficiaries",
     "ach.e.pre": "More than",
     "ach.e.label": "people placed in jobs by the academy",
 

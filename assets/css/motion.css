@@ -12,8 +12,6 @@
 .js [data-reveal="clip"].is-in { clip-path: inset(0 0 0 0 round var(--radius-card)); }
 .js [data-reveal="clip"] .media { transform: scale(1.12); transition: transform 1.6s var(--ease-out) calc(var(--d, 0) * 1ms); }
 .js [data-reveal="clip"].is-in .media { transform: none; }
-.mega[data-reveal="clip"] { clip-path: inset(0 0 100% 0); }
-.js .mega[data-reveal="clip"].is-in { clip-path: inset(0 0 0 0); }
 
 /* ---------- عناوين كلمة بكلمة (لا تقسيم حروف: العربية متصلة) ---------- */
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-block: 0.12em; margin-block: -0.12em; }
@@ -75,4 +73,19 @@
   .js .about .step { opacity: 1 !important; }
   .marquee-row { animation: none; }
   .tilt, .magnetic { transform: none !important; }
+}
+
+
+/* ---------- خريطة التغطية: رسم الطرق وظهور الدبابيس ---------- */
+.js .map .land { opacity: 0; transition: opacity 1.2s var(--ease-out) 0.2s; }
+.js .map .route { stroke-dashoffset: 1; stroke-dasharray: 1; opacity: 0; transition: stroke-dashoffset 1.6s var(--ease-in-out) calc(0.8s + var(--i) * 0.45s), opacity 0.3s calc(0.8s + var(--i) * 0.45s); }
+.js .map .pin { opacity: 0; transition: opacity 0.6s var(--ease-out) calc(0.5s + var(--i) * 0.25s); }
+.js .map .pin-label { opacity: 0; transition: opacity 0.6s var(--ease-out) calc(0.8s + var(--i) * 0.25s), background-color var(--dur-long) var(--ease-out), color var(--dur-long) var(--ease-out), border-color var(--dur-long) var(--ease-out); }
+.js .map.is-in .land, .js .map.is-in .pin, .js .map.is-in .pin-label { opacity: 1; }
+.js .map.is-in .route { stroke-dashoffset: 0; opacity: 1; }
+.voices-empty .quote-mark { animation: quote-float 6s ease-in-out infinite alternate; }
+@keyframes quote-float { to { transform: translateY(calc(-1 * var(--space-sm))); } }
+@media (prefers-reduced-motion: reduce) {
+  .js .map .land, .js .map .route, .js .map .pin, .js .map .pin-label { opacity: 1; stroke-dashoffset: 0; transition: none; }
+  .pin-ring, .voices-empty .quote-mark { animation: none; }
 }

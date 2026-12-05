@@ -272,10 +272,98 @@
     $("#achDate").textContent = D.achievements.date;
     $("#achDate").setAttribute("datetime", D.achievements.date.replace(/\//g, "-"));
     var b = $("#countB"), e = $("#countE");
-    b.setAttribute("data-count-to", String(D.achievements.beneficiaries / 1000000));
+    b.setAttribute("data-count-to", String(D.achievements.beneficiaries));
     e.setAttribute("data-count-to", String(D.achievements.employed));
-    if (!b.dataset.animated && !b.dataset.running) b.textContent = String(D.achievements.beneficiaries / 1000000);
-    if (!e.dataset.animated && !e.dataset.running) e.textContent = String(D.achievements.employed);
+    if (!b.dataset.animated && !b.dataset.running) b.textContent = D.achievements.beneficiaries.toLocaleString("en-US");
+    if (!e.dataset.animated && !e.dataset.running) e.textContent = D.achievements.employed.toLocaleString("en-US");
+  }
+
+  /* ---------- مناطق التغطية: خريطة SVG من الإحداثيات ---------- */
+  var MAP = { lon0: 25.5, lon1: 43.5, lat0: 32.0, lat1: 42.6, w: 1000 };
+  MAP.k = MAP.w / (MAP.lon1 - MAP.lon0);
+  MAP.ky = MAP.k / Math.cos(37.3 * Math.PI / 180);
+  MAP.h = Math.round((MAP.lat1 - MAP.lat0) * MAP.ky);
+  function px(lon, lat) { return [(lon - MAP.lon0) * MAP.k, (MAP.lat1 - lat) * MAP.ky]; }
+
+  function renderCoverage() {
+    var C = D.coverage, stage = $("#mapStage"), list = $("#cityList");
+    if (!C || !stage) return;
+    var g = "";
+    for (var lo = 26; lo <= 43; lo += 2) { var a = px(lo, MAP.lat1), b = px(lo, MAP.lat0); g += '<line x1="' + a[0] + '" y1="0" x2="' + b[0] + '" y2="' + MAP.h + '"/>'; }
+    for (var la = 33; la <= 42; la += 1) { var c = px(MAP.lon0, la); g += '<line x1="0" y1="' + c[1] + '" x2="' + MAP.w + '" y2="' + c[1] + '"/>'; }
+    function poly(id) { return C.shapes[id].map(function (p) { var q = px(p[0], p[1]); return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "); }
+    var routes = C.routes.map(function (r, i) {
+      var a = px(C.cities[r[0]].lon, C.cities[r[0]].lat), b = px(C.cities[r[1]].lon, C.cities[r[1]].lat);
+      var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+      var nx = dy / len, ny = -dx / len; if (ny > 0) { nx = -nx; ny = -ny; }
+      var bow = Math.min(90, len * 0.28);
+      return '<path class="route" pathLength="1" style="--i:' + i + '" d="M' + a[0].toFixed(1) + " " + a[1].toFixed(1) + " Q" + (mx + nx * bow).toFixed(1) + " " + (my + ny * bow).toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1) + '"/>';
+    }).join("");
+    var marks = "", labels = "", n = 0;
+    Object.keys(C.cities).forEach(function (id) {
+      var ct = C.cities[id], p = px(ct.lon, ct.lat);
+      marks += '<g class="pin" data-city="' + id + '" style="--i:' + n + '" transform="translate(' + p[0].toFixed(1) + " " + p[1].toFixed(1) + ')"><circle class="pin-ring" r="9"/><circle class="pin-ring pin-ring--2" r="9"/><circle class="pin-core" r="6"/></g>';
+      labels += '<span class="pin-label pin-label--' + ct.label + '" data-city="' + id + '" style="left:' + (p[0] / MAP.w * 100).toFixed(2) + "%;top:" + (p[1] / MAP.h * 100).toFixed(2) + "%;--i:" + n + '">' + esc(L(ct.name)) + "</span>";
+      n++;
+    });
+    stage.style.aspectRatio = MAP.w + " / " + MAP.h;
+    stage.innerHTML = '<svg viewBox="0 0 ' + MAP.w + " " + MAP.h + '" role="img" aria-label="' + esc(t("coverage.map")) + '">' +
+      '<g class="graticule">' + g + "</g>" +
+      '<polygon class="land land--tr" points="' + poly("tr") + '"/><polygon class="land land--sy" points="' + poly("sy") + '"/>' +
+      '<g class="routes">' + routes + "</g>" + marks + "</svg>" + labels;
+    list.innerHTML = C.countries.map(function (co, ci) {
+      return '<div class="country" data-reveal="up" style="--d:' + (ci * 140) + '"><h3 class="country-name">' + esc(L(co.name)) + "</h3><ul>" +
+        co.cities.map(function (id) { return '<li><button type="button" class="city" data-city="' + id + '">' + esc(L(C.cities[id].name)) + "</button></li>"; }).join("") + "</ul></div>";
+    }).join("");
+    function hot(id, on) { $$('[data-city="' + id + '"]', $("#coverage")).forEach(function (e) { e.classList.toggle("is-hot", on); }); }
+    $$("[data-city]", $("#coverage")).forEach(function (e) {
+      var id = e.getAttribute("data-city");
+      e.addEventListener("pointerenter", function () { hot(id, true); });
+      e.addEventListener("pointerleave", function () { hot(id, false); });
+      e.addEventListener("focus", function () { hot(id, true); });
+      e.addEventListener("blur", function () { hot(id, false); });
+    });
+  }
+
+  /* ---------- آراء المتدربين (من data.js؛ الحالية تجريبية وموسومة بذلك) ---------- */
+  var QUOTE = '<svg class="quote-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 14H12a4 4 0 0 0-4 4v16a4 4 0 0 0 4 4h10c0 8-4 12-10 12v6c12 0 18-8 18-20V18a4 4 0 0 0-4-4zm30 0H42a4 4 0 0 0-4 4v16a4 4 0 0 0 4 4h10c0 8-4 12-10 12v6c12 0 18-8 18-20V18a4 4 0 0 0-4-4z"/></svg>';
+  function renderVoices() {
+    var list = $("#voicesList"), items = D.testimonials || [];
+    if (!list) return;
+    var empty = !items.length;
+    $("#voicesDemo").hidden = empty || !D.testimonialsDemo;
+    $("#voicesCtl").hidden = empty;
+    $("#voicesBarWrap").hidden = empty;
+    if (empty) {
+      list.innerHTML = '<li class="voice-empty glass">' + QUOTE + "<p>" + esc(t("voices.empty")) + "</p></li>";
+      return;
+    }
+    list.innerHTML = items.map(function (it, i) {
+      var r = Math.max(1, Math.min(5, Math.round(it.rating || 5))), stars = "";
+      for (var s = 1; s <= 5; s++) stars += '<svg class="rstar' + (s <= r ? " on" : "") + '" aria-hidden="true"><use href="#i-star"/></svg>';
+      var name = L(it.name), src = it.link ? '<a class="voice-src" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer">' + esc(t("voices.source")) + "</a>" : "";
+      return '<li class="voice-item" data-reveal="up" style="--d:' + Math.min(i, 4) * 80 + '"><figure class="voice glass tilt">' +
+        '<div class="voice-top">' + QUOTE + '<span class="rating" role="img" aria-label="' + esc(t("voices.rating", { n: r })) + '">' + stars + "</span></div>" +
+        "<blockquote><p>" + esc(L(it.text)) + "</p></blockquote>" +
+        '<figcaption><span class="voice-av" aria-hidden="true">' + initial(name) + '</span><span class="voice-who"><strong>' + esc(name) + "</strong>" +
+        (it.field ? "<span>" + esc(L(it.field)) + "</span>" : "") + src + "</span></figcaption></figure></li>";
+    }).join("");
+    updateVoices();
+  }
+  function updateVoices() {
+    var tr = $("#voicesTrack"); if (!tr || !$("#vBar")) return;
+    var max = tr.scrollWidth - tr.clientWidth, pos = Math.abs(tr.scrollLeft), p = max > 0 ? Math.min(1, pos / max) : 0;
+    $("#vBar").style.setProperty("--cp", String(0.1 + 0.9 * p));
+    $("#vPrev").disabled = pos < 4;
+    $("#vNext").disabled = pos > max - 4;
+  }
+  function initVoices() {
+    var tr = $("#voicesTrack"); if (!tr) return;
+    function go(sign) { tr.scrollBy({ left: sign * carDir() * tr.clientWidth * 0.8, behavior: reduce.matches ? "auto" : "smooth" }); }
+    $("#vPrev").addEventListener("click", function () { go(-1); });
+    $("#vNext").addEventListener("click", function () { go(1); });
+    tr.addEventListener("scroll", updateVoices, { passive: true });
+    window.addEventListener("resize", updateVoices);
   }
 
   function renderStatic() {
@@ -300,6 +388,8 @@
     renderSocial();
     renderContact();
     renderAchievements();
+    renderCoverage();
+    renderVoices();
     $("#copyright").textContent = t("footer.rights", { year: new Date().getFullYear() });
   }
 
@@ -398,7 +488,7 @@
     window.matchMedia("(min-width: 1101px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
 
     var map = { home: "home", about: "about", training: "training", paid: "training", free: "training",
-      services: "services", jobs: "jobs", achievements: "achievements", contact: "contact" };
+      services: "services", jobs: "jobs", achievements: "achievements", coverage: "achievements", contact: "contact", voices: "contact" };
     var links = $$("[data-nav]");
     function mark(id) {
       links.forEach(function (a) {
@@ -422,6 +512,7 @@
     initFilters();
     initPanels();
     initCarousel();
+    initVoices();
     initTools();
     initHeader();
     if (window.ShamMotion) window.ShamMotion.init();
