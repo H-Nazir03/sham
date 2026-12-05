@@ -77,8 +77,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .media.is-fallback::before { content: attr(data-initial); position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-size: var(--text-display-s); font-weight: 700; color: var(--color-accent-soft); z-index: 1; }
 
 /* ---------- الشعار (مكان فارغ حتى تضيفه) ---------- */
-.logo-slot { display: block; width: 40px; height: 40px; flex: none; }
-.logo-slot img { width: 100%; height: 100%; object-fit: contain; }
+.logo-slot { display: block; width: 54px; height: 40px; flex: none; }
+.logo-slot img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 5px color-mix(in oklab, var(--color-ink) 45%, transparent)); }
 .logo-slot:not(.has-logo) { width: 0; }
 .brand { display: inline-flex; align-items: center; gap: var(--space-sm); min-width: 0; }
 .brand-text { display: grid; line-height: 1.2; min-width: 0; }
